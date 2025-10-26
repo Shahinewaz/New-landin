@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Screenshot Maker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@500&display=swap');
+
+    /* রিসেট */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #fff;
+      position: relative;
+      overflow-y: auto;
+      padding: 20px 15px;
+    }
+
+    /* Particles Background */
+    #particles {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0;
+    }
+
+    /* Main Container */
+    .main-container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      flex: 1;
+    }
+
+    /* Circle Images */
+    .circle-image {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 3px solid #fff;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      margin: 20px 0;
+    }
+
+    /* Payment Options */
+    .payment-option {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFD700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      text-align: center;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .payment-option:hover {
+      color: #FFA500;
+      transform: scale(1.05);
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      color: red;
+      text-align: center;
+      margin: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .circle-image {
+        width: 80px;
+        height: 80px;
+      }
+      .payment-option {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Disclaimer -->
+  <div class="disclaimer">সতর্কতা: এটি শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। প্রতারণার জন্য ব্যবহার করবেন না।</div>
+
+  <!-- Particles -->
+  <canvas id="particles"></canvas>
+
+  <div class="main-container">
+    <!-- bKash -->
+    <img src="https://i.ibb.co.com/CKryP6Vn/images-modified.png" alt="bKash Logo" class="circle-image" />
+    <div class="payment-option" onclick="window.location.href='index.html'">bKash</div>
+
+    <!-- Nagad -->
+    <img src="https://i.ibb.co.com/placeholder/nagad-logo.png" alt="Nagad Logo" class="circle-image" />
+    <div class="payment-option">Nagad</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles", {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#FFD700" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": true },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": false },
+        "move": { "enable": true, "speed": 1, "direction": "none", "random": false, "straight": false, "out_mode": "out" }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": { "onhover": { "enable": true, "mode": "repulse" } },
+        "modes": { "repulse": { "distance": 100, "duration": 0.4 } }
+      },
+      "retina_detect": true
+    });
+  </script>
+</body>
+</html>
